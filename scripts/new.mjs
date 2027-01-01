@@ -1,10 +1,14 @@
 // 사용법: npm run new escape "테마명" [주소]
+//         npm run new life "글 제목" [주소]
 //         npm run new study "글 제목" [주소]
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
+const USAGE = `사용법: npm run new escape "테마명" [주소]
+       npm run new life "글 제목" [주소]
+       npm run new study "글 제목" [주소]`;
 const [type, title, customSlug] = process.argv.slice(2);
-if (!['escape', 'study'].includes(type) || !title) {
-  console.error('사용법: npm run new escape "테마명" [주소]\n       npm run new study "글 제목" [주소]');
+if (!['escape', 'life', 'study'].includes(type) || !title) {
+  console.error(USAGE);
   process.exit(1);
 }
 
@@ -21,6 +25,23 @@ if (!slug) {
   console.error('제목으로 주소를 만들 수 없습니다. 세 번째 값으로 영문 주소를 적어 주세요.');
   process.exit(1);
 }
+
+// /life/escape/는 방탈출 목록 주소라 일반 글이 쓸 수 없다.
+if (type === 'life' && slug === 'escape') {
+  console.error('escape는 방탈출 목록 주소입니다. 다른 주소를 적어 주세요.');
+  process.exit(1);
+}
+
+const post = (category) => `---
+draft: true # 다 쓰면 이 줄을 지우세요
+title: ${JSON.stringify(title)}
+description: 한 줄 요약
+date: ${date}
+category: ${category}
+tags: []
+---
+
+`;
 
 const templates = {
   escape: `---
@@ -60,16 +81,8 @@ tags: []
 
 </details>
 `,
-  study: `---
-draft: true # 다 쓰면 이 줄을 지우세요
-title: ${JSON.stringify(title)}
-description: 한 줄 요약
-date: ${date}
-category: 개발 # 개발, 데이터·AI, 기타
-tags: []
----
-
-`,
+  life: post('일상 # 분류 목록은 src/config.ts의 LIFE_CATEGORIES'),
+  study: post('개발 # 개발, 데이터·AI, 기타'),
 };
 
 const dir = `src/content/${type}/${slug}`;
@@ -79,4 +92,4 @@ if (existsSync(dir)) {
 }
 mkdirSync(dir, { recursive: true });
 writeFileSync(`${dir}/index.md`, templates[type]);
-console.log(`만들었습니다: ${dir}/index.md\n미리보기: http://localhost:4321/${type}/${slug}/ (npm run dev 실행 중일 때)`);
+console.log(`만들었습니다: ${dir}/index.md\n미리보기: http://localhost:4321/${type === 'escape' ? 'life/escape' : type}/${slug}/ (npm run dev 실행 중일 때)`);

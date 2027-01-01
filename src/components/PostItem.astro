@@ -1,12 +1,12 @@
 ---
-import { formatDate, isoDate, type Study } from '../lib/posts';
-interface Props { entry: Study }
+import { formatDate, isoDate, postHref, type Post } from '../lib/posts';
+interface Props { entry: Post }
 const { entry } = Astro.props;
 const d = entry.data;
 ---
 
 <li class="row" data-item data-category={d.category} data-date={isoDate(d.date)}>
-  <h3><a href={`/study/${entry.id}/`}>{d.title}</a></h3>
+  <h3><a href={postHref(entry)}>{d.title}</a></h3>
   {d.description && <p>{d.description}</p>}
   <p class="meta">{d.category} · <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></p>
 </li>

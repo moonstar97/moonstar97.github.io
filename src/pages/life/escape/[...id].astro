@@ -1,11 +1,11 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Stars from '../../components/Stars.astro';
-import Tags from '../../components/Tags.astro';
-import { SCORE_ITEMS } from '../../config';
-import { formatDate, getEscapes, isoDate } from '../../lib/posts';
+import Base from '../../../layouts/Base.astro';
+import Stars from '../../../components/Stars.astro';
+import Tags from '../../../components/Tags.astro';
+import { SCORE_ITEMS } from '../../../config';
+import { formatDate, getEscapes, isoDate } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   return (await getEscapes()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -38,7 +38,7 @@ const scores = SCORE_ITEMS.flatMap((name) => {
         <Image class="escape-poster" src={d.poster} alt={`${d.title} 포스터`} widths={[300, 600]} sizes="(max-width: 600px) 60vw, 240px" loading="eager" />
       )}
       <div>
-        <p class="meta"><a href="/escape/">방탈출</a> · <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></p>
+        <p class="meta"><a href="/life/">일상/취미</a> › <a href="/life/escape/">방탈출</a> · <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></p>
         <h1>{d.title}{d.draft && <span class="draft">초안</span>}</h1>
         <p><Stars value={d.rating} /></p>
         {d.summary && <p class="lead">{d.summary}</p>}

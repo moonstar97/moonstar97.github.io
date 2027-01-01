@@ -1,0 +1,10 @@
+---
+import Post from '../../layouts/Post.astro';
+import { getLifePosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getLifePosts()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+---
+
+<Post entry={Astro.props.entry} section="일상/취미" />

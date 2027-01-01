@@ -1,25 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import EscapeCard from '../components/EscapeCard.astro';
-import StudyItem from '../components/StudyItem.astro';
+import PostItem from '../components/PostItem.astro';
 import { SITE } from '../config';
-import { getEscapes, getStudies } from '../lib/posts';
+import { getEscapes, getLifePosts, getStudies } from '../lib/posts';
 const escapes = await getEscapes();
+const lifePosts = await getLifePosts();
 const studies = await getStudies();
 ---
 
 <Base>
   <h1 class="intro">{SITE.description}</h1>
   <section>
-    <div class="section-head"><h2>최근 방탈출</h2><a href="/escape/">전체 {escapes.length}개</a></div>
-    {escapes.length ? (
-      <ul class="cards">{escapes.slice(0, 4).map((e) => <EscapeCard entry={e} />)}</ul>
-    ) : <p class="meta">아직 기록이 없습니다.</p>}
+    <div class="section-head"><h2>일상/취미</h2><a href="/life/">전체 {escapes.length + lifePosts.length}개</a></div>
+    {escapes.length > 0 && (
+      <>
+        <h3 class="sub-head">방탈출</h3>
+        <ul class="cards">{escapes.slice(0, 4).map((e) => <EscapeCard entry={e} />)}</ul>
+      </>
+    )}
+    {lifePosts.length > 0 && (
+      <>
+        <h3 class="sub-head">최근 글</h3>
+        <ul class="rows">{lifePosts.slice(0, 5).map((e) => <PostItem entry={e} />)}</ul>
+      </>
+    )}
+    {escapes.length + lifePosts.length === 0 && <p class="meta">아직 기록이 없습니다.</p>}
   </section>
   <section>
-    <div class="section-head"><h2>최근 공부</h2><a href="/study/">전체 {studies.length}개</a></div>
+    <div class="section-head"><h2>공부</h2><a href="/study/">전체 {studies.length}개</a></div>
     {studies.length ? (
-      <ul class="rows">{studies.slice(0, 5).map((e) => <StudyItem entry={e} />)}</ul>
+      <ul class="rows">{studies.slice(0, 5).map((e) => <PostItem entry={e} />)}</ul>
     ) : <p class="meta">아직 글이 없습니다.</p>}
   </section>
 </Base>

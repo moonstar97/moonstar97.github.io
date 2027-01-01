@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { formatDate, isoDate, type Escape } from '../lib/posts';
+import { escapeHref, formatDate, isoDate, type Escape } from '../lib/posts';
 import Stars from './Stars.astro';
 interface Props { entry: Escape }
 const { entry } = Astro.props;
@@ -22,7 +22,7 @@ const d = entry.data;
       <span class="poster-empty" aria-hidden="true">{d.title}</span>
     )}
   </div>
-  <h3><a href={`/escape/${entry.id}/`}>{d.title}</a></h3>
+  <h3><a href={escapeHref(entry)}>{d.title}</a></h3>
   <p class="meta">{d.region} · {d.shop}</p>
   <p class="card-result">
     <Stars value={d.rating} />

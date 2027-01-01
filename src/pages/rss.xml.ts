@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { SITE } from '../config';
-import { getEscapes, getStudies } from '../lib/posts';
+import { escapeHref, getEscapes, getLifePosts, getStudies, postHref } from '../lib/posts';
 
 export async function GET(context: APIContext) {
   const items = [
@@ -9,13 +9,13 @@ export async function GET(context: APIContext) {
       title: `[방탈출] ${e.data.title}`,
       description: e.data.summary,
       pubDate: e.data.date,
-      link: `/escape/${e.id}/`,
+      link: escapeHref(e),
     })),
-    ...(await getStudies()).map((e) => ({
+    ...[...(await getLifePosts()), ...(await getStudies())].map((e) => ({
       title: e.data.title,
       description: e.data.description,
       pubDate: e.data.date,
-      link: `/study/${e.id}/`,
+      link: postHref(e),
     })),
   ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
   return rss({ title: SITE.title, description: SITE.description, site: context.site!, items });

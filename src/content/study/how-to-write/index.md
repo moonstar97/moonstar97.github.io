@@ -10,10 +10,11 @@ tags: [블로그, 마크다운]
 
 ```bash
 npm run new escape "테마명"
+npm run new life "글 제목"
 npm run new study "글 제목"
 ```
 
-`src/content/` 아래에 글 폴더가 생깁니다. 새 글은 초안(`draft: true`)이라 배포되지 않습니다. 다 쓰면 그 줄을 지우세요.
+차례로 방탈출, 일상/취미, 공부 글입니다. `src/content/` 아래에 글 폴더가 생깁니다. 새 글은 초안(`draft: true`)이라 배포되지 않습니다. 다 쓰면 그 줄을 지우세요.
 
 ## 이미지
 

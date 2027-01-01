@@ -1,8 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import EscapeCard from '../../components/EscapeCard.astro';
-import ListFilter from '../../components/ListFilter.astro';
-import { getEscapes } from '../../lib/posts';
+import Base from '../../../layouts/Base.astro';
+import EscapeCard from '../../../components/EscapeCard.astro';
+import ListFilter from '../../../components/ListFilter.astro';
+import { getEscapes } from '../../../lib/posts';
 const escapes = await getEscapes();
 const total = escapes.length;
 const cleared = escapes.filter((e) => e.data.cleared).length;
@@ -11,6 +11,7 @@ const regions = [...new Set(escapes.map((e) => e.data.region))].sort((a, b) => a
 ---
 
 <Base title="방탈출" description="지금까지 플레이한 방탈출 테마 기록">
+  <p class="meta"><a href="/life/">일상/취미</a></p>
   <h1>방탈출</h1>
   {total ? (
     <>

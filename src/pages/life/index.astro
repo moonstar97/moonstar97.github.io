@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import EscapeCard from '../../components/EscapeCard.astro';
+import PostItem from '../../components/PostItem.astro';
+import { LIFE_CATEGORIES } from '../../config';
+import { getEscapes, getLifePosts } from '../../lib/posts';
+const escapes = await getEscapes();
+const posts = await getLifePosts();
+const groups = LIFE_CATEGORIES.map((name) => ({
+  name,
+  posts: posts.filter((p) => p.data.category === name),
+})).filter((g) => g.posts.length > 0);
+---
+
+<Base title="일상/취미" description="방탈출을 비롯한 일상과 취미 기록">
+  <h1>일상/취미</h1>
+  <section>
+    <div class="section-head"><h2>방탈출</h2><a href="/life/escape/">전체 {escapes.length}개</a></div>
+    {escapes.length ? (
+      <ul class="cards">{escapes.slice(0, 4).map((e) => <EscapeCard entry={e} />)}</ul>
+    ) : <p class="meta">아직 기록이 없습니다.</p>}
+  </section>
+  {groups.map((g) => (
+    <section>
+      <h2>{g.name}</h2>
+      <ul class="rows">{g.posts.map((e) => <PostItem entry={e} />)}</ul>
+    </section>
+  ))}
+</Base>

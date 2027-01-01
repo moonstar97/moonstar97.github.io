@@ -17,8 +17,11 @@ http://localhost:4321 에서 미리 볼 수 있습니다.
 
 ```bash
 npm run new escape "테마명" theme-name
+npm run new life "글 제목" post-name
 npm run new study "글 제목" post-name
 ```
+
+차례로 방탈출, 일상/취미, 공부 글입니다. 방탈출은 일상/취미의 하위 분류로 표시됩니다.
 
 마지막 값은 글 주소이며, 생략하면 제목으로 만듭니다. 새 글은 초안이므로 다 쓴 뒤 `draft: true` 줄을 지우고 `main`에 푸시하면 배포됩니다.
 
@@ -28,7 +31,7 @@ npm run new study "글 제목" post-name
 
 | 바꿀 것 | 파일 |
 |---|---|
-| 블로그 이름, 메뉴, 공부 분류, 세부 평점 항목 | `src/config.ts` |
+| 블로그 이름, 메뉴, 일상/취미와 공부의 하위 분류, 세부 평점 항목 | `src/config.ts` |
 | 글에 적는 항목 | `src/content.config.ts` |
 | 색, 글꼴, 간격 | `src/styles/global.css` |
 | 소개 글 | `src/pages/about.astro` |

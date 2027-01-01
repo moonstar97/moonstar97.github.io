@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ListFilter from '../../components/ListFilter.astro';
-import StudyItem from '../../components/StudyItem.astro';
+import PostItem from '../../components/PostItem.astro';
 import { STUDY_CATEGORIES } from '../../config';
 import { getStudies } from '../../lib/posts';
 const studies = await getStudies();
@@ -13,7 +13,7 @@ const used = STUDY_CATEGORIES.filter((c) => studies.some((s) => s.data.category 
   {studies.length ? (
     <>
       <ListFilter filters={[{ key: 'category', label: '분류', options: used.map((c) => ({ value: c, label: c })) }]} />
-      <ul class="rows" data-list>{studies.map((e) => <StudyItem entry={e} />)}</ul>
+      <ul class="rows" data-list>{studies.map((e) => <PostItem entry={e} />)}</ul>
     </>
   ) : <p class="meta">아직 글이 없습니다.</p>}
 </Base>
