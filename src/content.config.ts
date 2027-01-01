@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { LIFE_CATEGORIES, SCORE_ITEMS, STUDY_CATEGORIES, type ScoreKey } from './config';
@@ -36,8 +36,9 @@ const escape = defineCollection({
 });
 
 // 방탈출이 아닌 일반 글. 일상/취미와 공부가 같은 형식을 쓴다.
-const post = z.strictObject({
+const post = (image: SchemaContext['image']) => z.strictObject({
   title: z.string(),
+  poster: image().optional(),
   description: z.string().optional(),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
@@ -47,12 +48,12 @@ const post = z.strictObject({
 
 const life = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/life' }),
-  schema: post.extend({ category: z.enum(LIFE_CATEGORIES) }),
+  schema: ({ image }) => post(image).extend({ category: z.enum(LIFE_CATEGORIES) }),
 });
 
 const study = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/study' }),
-  schema: post.extend({ category: z.enum(STUDY_CATEGORIES) }),
+  schema: ({ image }) => post(image).extend({ category: z.enum(STUDY_CATEGORIES) }),
 });
 
 export const collections = { escape, life, study };

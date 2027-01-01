@@ -18,6 +18,11 @@ components:
     type: boolean
     default: false
     description: 아직 공개하고 싶지 않으면 켜고 저장하세요. 꺼져 있으면 저장하자마자 블로그에 공개됩니다.
+  poster:
+    label: 대표 사진
+    type: image
+    options: { media: images }
+    description: 목록과 글 위쪽에 나옵니다. 가로 사진이 잘 어울리고, 비워 두어도 됩니다.
   tags:
     label: 태그
     type: string
@@ -67,6 +72,9 @@ content:
         fields:
           - { name: draft, component: draft }
           - { name: title, label: 테마명, type: string, required: true }
+          - name: poster
+            component: poster
+            description: 목록 카드와 글 위쪽에 나옵니다. 세로 사진이 잘 어울리고, 비워 두면 테마명이 대신 나옵니다.
           - { name: shop, label: 매장, type: string, required: true }
           - name: region
             label: 지역
@@ -81,11 +89,6 @@ content:
             description: 실패했으면 끄세요.
           - { name: rating, label: 총평점 (0~5), component: score, required: true }
           - { name: summary, label: 한줄평, type: string }
-          - name: poster
-            label: 대표 사진
-            type: image
-            options: { media: images }
-            description: 세로 사진이 잘 어울립니다. 비워 두면 테마명이 대신 나옵니다.
           - name: scores
             label: 세부 평점 (0~5)
             type: object
@@ -132,6 +135,7 @@ content:
         fields:
           - { name: draft, component: draft }
           - { name: title, label: 제목, type: string, required: true }
+          - { name: poster, component: poster }
           - { name: description, label: 한 줄 요약, type: string }
           - { name: date, label: 날짜, type: date, required: true }
           - { name: updated, label: 수정한 날짜, type: date, default: '' }
@@ -157,6 +161,7 @@ content:
     fields:
       - { name: draft, component: draft }
       - { name: title, label: 제목, type: string, required: true }
+      - { name: poster, component: poster }
       - { name: description, label: 한 줄 요약, type: string }
       - { name: date, label: 날짜, type: date, required: true }
       - { name: updated, label: 수정한 날짜, type: date, default: '' }
