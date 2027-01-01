@@ -16,8 +16,8 @@ components:
   draft:
     label: 임시저장
     type: boolean
-    default: true
-    description: 켜져 있으면 블로그에 나오지 않습니다. 글을 공개하려면 끄고 저장하세요.
+    default: false
+    description: 아직 공개하고 싶지 않으면 켜고 저장하세요. 꺼져 있으면 저장하자마자 블로그에 공개됩니다.
   tags:
     label: 태그
     type: string
