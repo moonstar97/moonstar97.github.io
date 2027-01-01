@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListFilter from '../../components/ListFilter.astro';
+import StudyItem from '../../components/StudyItem.astro';
+import { STUDY_CATEGORIES } from '../../config';
+import { getStudies } from '../../lib/posts';
+const studies = await getStudies();
+const used = STUDY_CATEGORIES.filter((c) => studies.some((s) => s.data.category === c));
+---
+
+<Base title="공부" description="개발, 데이터 분석, AI를 공부하며 정리한 글">
+  <h1>공부</h1>
+  {studies.length ? (
+    <>
+      <ListFilter filters={[{ key: 'category', label: '분류', options: used.map((c) => ({ value: c, label: c })) }]} />
+      <ul class="rows" data-list>{studies.map((e) => <StudyItem entry={e} />)}</ul>
+    </>
+  ) : <p class="meta">아직 글이 없습니다.</p>}
+</Base>

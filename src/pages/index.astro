@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import EscapeCard from '../components/EscapeCard.astro';
+import StudyItem from '../components/StudyItem.astro';
+import { SITE } from '../config';
+import { getEscapes, getStudies } from '../lib/posts';
+const escapes = await getEscapes();
+const studies = await getStudies();
+---
+
+<Base>
+  <h1 class="intro">{SITE.description}</h1>
+  <section>
+    <div class="section-head"><h2>최근 방탈출</h2><a href="/escape/">전체 {escapes.length}개</a></div>
+    {escapes.length ? (
+      <ul class="cards">{escapes.slice(0, 4).map((e) => <EscapeCard entry={e} />)}</ul>
+    ) : <p class="meta">아직 기록이 없습니다.</p>}
+  </section>
+  <section>
+    <div class="section-head"><h2>최근 공부</h2><a href="/study/">전체 {studies.length}개</a></div>
+    {studies.length ? (
+      <ul class="rows">{studies.slice(0, 5).map((e) => <StudyItem entry={e} />)}</ul>
+    ) : <p class="meta">아직 글이 없습니다.</p>}
+  </section>
+</Base>

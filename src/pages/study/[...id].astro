@@ -1,0 +1,57 @@
+---
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tags from '../../components/Tags.astro';
+import { formatDate, getStudies, isoDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getStudies()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<Base title={d.title} description={d.description} type="article">
+  <article class="study">
+    <header>
+      <p class="meta">
+        <a href="/study/">공부</a> · {d.category} · <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+        {d.updated && <> · 수정 <time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></>}
+      </p>
+      <h1>{d.title}{d.draft && <span class="draft">초안</span>}</h1>
+      {d.description && <p class="lead">{d.description}</p>}
+    </header>
+    {toc.length > 2 && (
+      <details class="toc" open>
+        <summary>목차</summary>
+        <ul>{toc.map((h) => <li class:list={{ sub: h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </details>
+    )}
+    <div class="prose"><Content /></div>
+    <Tags tags={d.tags} />
+  </article>
+</Base>
+
+<script>
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    const box = document.createElement('div');
+    box.className = 'code';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '복사';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        button.textContent = '복사됨';
+      } catch {
+        button.textContent = '복사 실패';
+      }
+      setTimeout(() => (button.textContent = '복사'), 1500);
+    });
+    pre.replaceWith(box);
+    box.append(pre, button);
+  }
+</script>

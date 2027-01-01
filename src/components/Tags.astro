@@ -1,0 +1,11 @@
+---
+import { tagHref } from '../lib/posts';
+interface Props { tags: string[] }
+const { tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tags" aria-label="태그">
+    {tags.map((t) => <li><a href={tagHref(t)}>#{t}</a></li>)}
+  </ul>
+)}

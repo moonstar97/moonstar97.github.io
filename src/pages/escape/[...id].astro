@@ -1,0 +1,63 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Stars from '../../components/Stars.astro';
+import Tags from '../../components/Tags.astro';
+import { SCORE_ITEMS } from '../../config';
+import { formatDate, getEscapes, isoDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getEscapes()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const og = d.poster && (await getImage({ src: d.poster, width: 800, format: 'jpg' }));
+
+const facts = [
+  ['매장', `${d.shop} (${d.region})`],
+  ['결과', d.cleared ? '탈출 성공' : '탈출 실패'],
+  ['제한 시간', d.timeLimit && `${d.timeLimit}분`],
+  ['남은 시간', d.timeLeft],
+  ['힌트', d.hints !== undefined && (d.hints === 0 ? '사용 안 함' : `${d.hints}회`)],
+  ['인원', d.players && `${d.players}명`],
+  ['함께한 사람', d.companions.join(', ')],
+  ['1인 가격', d.price !== undefined && `${d.price.toLocaleString('ko-KR')}원`],
+].filter(([, v]) => v);
+const scores = SCORE_ITEMS.flatMap((name) => {
+  const value = d.scores[name];
+  return value === undefined ? [] : [{ name, value }];
+});
+---
+
+<Base title={d.title} description={d.summary ?? `${d.shop} ${d.title} 방탈출 기록`} image={og?.src} type="article">
+  <article>
+    <header class:list={['escape-head', { 'no-poster': !d.poster }]}>
+      {d.poster && (
+        <Image class="escape-poster" src={d.poster} alt={`${d.title} 포스터`} widths={[300, 600]} sizes="(max-width: 600px) 60vw, 240px" loading="eager" />
+      )}
+      <div>
+        <p class="meta"><a href="/escape/">방탈출</a> · <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></p>
+        <h1>{d.title}{d.draft && <span class="draft">초안</span>}</h1>
+        <p><Stars value={d.rating} /></p>
+        {d.summary && <p class="lead">{d.summary}</p>}
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </header>
+    {scores.length > 0 && (
+      <section aria-label="세부 평점">
+        <dl class="scores">
+          {scores.map(({ name, value }) => (
+            <div>
+              <dt>{name}</dt>
+              <dd><span class="bar" aria-hidden="true"><i style={`width:${value * 20}%`} /></span>{value.toFixed(1)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+    <div class="prose"><Content /></div>
+    <Tags tags={d.tags} />
+  </article>
+</Base>

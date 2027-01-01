@@ -1,0 +1,60 @@
+---
+// 바로 뒤에 오는 [data-list] 목록을 고르고 정렬한다. 각 항목의 data-* 값을 기준으로 동작한다.
+interface Props {
+  filters: { key: string; label: string; options: { value: string; label: string }[] }[];
+  sorts?: { value: string; label: string }[];
+}
+const { filters, sorts = [] } = Astro.props;
+---
+
+<form class="filters" data-filters hidden>
+  {filters.map((f) => (
+    <label>
+      {f.label}
+      <select data-key={f.key}>
+        <option value="">전체</option>
+        {f.options.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </label>
+  ))}
+  {sorts.length > 0 && (
+    <label>
+      정렬
+      <select data-sort>{sorts.map((s) => <option value={s.value}>{s.label}</option>)}</select>
+    </label>
+  )}
+  <output aria-live="polite"></output>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  if (form && list) {
+    const items = [...list.querySelectorAll<HTMLElement>('[data-item]')];
+    const selects = [...form.querySelectorAll<HTMLSelectElement>('select[data-key]')];
+    const sort = form.querySelector<HTMLSelectElement>('select[data-sort]');
+    const output = form.querySelector('output')!;
+
+    const apply = () => {
+      let count = 0;
+      for (const item of items) {
+        item.hidden = !selects.every((s) => !s.value || item.dataset[s.dataset.key!] === s.value);
+        if (!item.hidden) count++;
+      }
+      if (sort) {
+        // 정렬값은 "항목-방향" 형식. 값이 같으면 최신순(원래 순서)을 유지한다.
+        const [key, dir] = sort.value.split('-');
+        const sign = dir === 'asc' ? 1 : -1;
+        const sorted = [...items].sort(
+          (a, b) => sign * a.dataset[key]!.localeCompare(b.dataset[key]!, 'ko', { numeric: true }),
+        );
+        list.append(...sorted);
+      }
+      output.textContent = count ? `${count}개` : '조건에 맞는 글이 없습니다';
+    };
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.hidden = false;
+    apply(); // 뒤로 가기로 돌아왔을 때 브라우저가 복원한 선택값도 반영한다.
+  }
+</script>

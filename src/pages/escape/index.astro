@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import EscapeCard from '../../components/EscapeCard.astro';
+import ListFilter from '../../components/ListFilter.astro';
+import { getEscapes } from '../../lib/posts';
+const escapes = await getEscapes();
+const total = escapes.length;
+const cleared = escapes.filter((e) => e.data.cleared).length;
+const average = escapes.reduce((sum, e) => sum + e.data.rating, 0) / total;
+const regions = [...new Set(escapes.map((e) => e.data.region))].sort((a, b) => a.localeCompare(b, 'ko'));
+---
+
+<Base title="방탈출" description="지금까지 플레이한 방탈출 테마 기록">
+  <h1>방탈출</h1>
+  {total ? (
+    <>
+      <dl class="stats">
+        <div><dt>플레이</dt><dd>{total}회</dd></div>
+        <div><dt>탈출 성공</dt><dd>{cleared}회</dd></div>
+        <div><dt>성공률</dt><dd>{Math.round((cleared / total) * 100)}%</dd></div>
+        <div><dt>평균 평점</dt><dd>{average.toFixed(1)}</dd></div>
+      </dl>
+      <ListFilter
+        filters={[
+          { key: 'region', label: '지역', options: regions.map((r) => ({ value: r, label: r })) },
+          { key: 'cleared', label: '결과', options: [{ value: 'true', label: '탈출' }, { value: 'false', label: '실패' }] },
+        ]}
+        sorts={[
+          { value: 'date-desc', label: '최신순' },
+          { value: 'date-asc', label: '오래된순' },
+          { value: 'rating-desc', label: '평점 높은순' },
+          { value: 'rating-asc', label: '평점 낮은순' },
+        ]}
+      />
+      <ul class="cards" data-list>{escapes.map((e) => <EscapeCard entry={e} />)}</ul>
+    </>
+  ) : <p class="meta">아직 기록이 없습니다.</p>}
+</Base>

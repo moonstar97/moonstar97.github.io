@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, isoDate, type Escape } from '../lib/posts';
+import Stars from './Stars.astro';
+interface Props { entry: Escape }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<li
+  class="card"
+  data-item
+  data-region={d.region}
+  data-cleared={String(d.cleared)}
+  data-date={isoDate(d.date)}
+  data-rating={d.rating}
+>
+  <div class="poster">
+    {d.poster ? (
+      <Image src={d.poster} alt="" widths={[240, 480]} sizes="(max-width: 600px) 45vw, 230px" />
+    ) : (
+      <span class="poster-empty" aria-hidden="true">{d.title}</span>
+    )}
+  </div>
+  <h3><a href={`/escape/${entry.id}/`}>{d.title}</a></h3>
+  <p class="meta">{d.region} · {d.shop}</p>
+  <p class="card-result">
+    <Stars value={d.rating} />
+    <span class:list={['result', { fail: !d.cleared }]}>{d.cleared ? '탈출' : '실패'}</span>
+  </p>
+  <p class="meta"><time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></p>
+</li>

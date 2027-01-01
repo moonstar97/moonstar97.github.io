@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTags, tagHref } from '../../lib/posts';
+const tags = await getTags();
+---
+
+<Base title="태그">
+  <h1>태그</h1>
+  {tags.length ? (
+    <ul class="tags tags-all">
+      {tags.map((t) => <li><a href={tagHref(t.name)}>#{t.name} <span>{t.escapes.length + t.studies.length}</span></a></li>)}
+    </ul>
+  ) : <p class="meta">아직 태그가 없습니다.</p>}
+</Base>

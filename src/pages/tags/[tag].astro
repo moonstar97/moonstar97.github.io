@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import EscapeCard from '../../components/EscapeCard.astro';
+import StudyItem from '../../components/StudyItem.astro';
+import { getTags } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getTags()).map((tag) => ({ params: { tag: tag.slug }, props: tag }));
+}
+const { name, escapes, studies } = Astro.props;
+---
+
+<Base title={`#${name}`} description={`${name} 태그가 붙은 글`}>
+  <p class="meta"><a href="/tags/">태그</a></p>
+  <h1>#{name}</h1>
+  {escapes.length > 0 && <section><h2>방탈출</h2><ul class="cards">{escapes.map((e) => <EscapeCard entry={e} />)}</ul></section>}
+  {studies.length > 0 && <section><h2>공부</h2><ul class="rows">{studies.map((e) => <StudyItem entry={e} />)}</ul></section>}
+</Base>

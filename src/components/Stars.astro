@@ -1,0 +1,9 @@
+---
+interface Props { value: number }
+const { value } = Astro.props;
+---
+
+<span class="stars" role="img" aria-label={`5점 만점에 ${value}점`}>
+  <span class="stars-track" style={`--fill:${(value / 5) * 100}%`} aria-hidden="true">★★★★★</span>
+  <span class="stars-num" aria-hidden="true">{value.toFixed(1)}</span>
+</span>
