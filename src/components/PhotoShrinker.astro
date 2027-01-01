@@ -1,0 +1,123 @@
+---
+// 사진을 브라우저 안에서만 줄인다. 캔버스에 다시 그리므로 위치 정보 같은 메타데이터가 남지 않는다.
+---
+
+<div class="shrink" id="shrink">
+  <label class="button">
+    사진 고르기
+    <input type="file" accept="image/*" multiple />
+  </label>
+  <p class="meta" role="status"></p>
+  <ul></ul>
+  <button class="button" type="button" hidden>모두 저장</button>
+</div>
+
+<script>
+  const MAX_SIDE = 1600;
+  const MAX_BYTES = 2 * 1024 * 1024; // .pages.yml의 maxsize와 같은 값
+
+  const root = document.getElementById('shrink')!;
+  const input = root.querySelector('input')!;
+  const status = root.querySelector('[role=status]')!;
+  const list = root.querySelector('ul')!;
+  const saveAll = root.querySelector('button')!;
+  let results: File[] = [];
+  let urls: string[] = [];
+
+  const size = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)}MB` : `${Math.ceil(n / 1024)}KB`);
+
+  async function shrink(file: File): Promise<File> {
+    if (file.type === 'image/gif') throw new Error('GIF는 줄이면 움직임이 사라집니다. 2MB 이하면 그대로 올리세요.');
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode().catch(() => {
+        throw new Error('이 브라우저에서 열 수 없는 사진입니다. HEIC 사진은 아이폰이나 맥의 Safari에서 시도해 보세요.');
+      });
+      const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = '#fff'; // 투명한 부분이 검게 변하지 않게 한다.
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      let blob: Blob | null = null;
+      for (const quality of [0.82, 0.7, 0.55]) {
+        blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', quality));
+        if (blob && blob.size <= MAX_BYTES) break;
+      }
+      if (!blob || blob.size > MAX_BYTES) throw new Error('사진을 줄이지 못했습니다.');
+      return new File([blob], `${file.name.replace(/\.[^.]+$/, '')}-small.jpg`, { type: 'image/jpeg' });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  // 휴대폰에서는 공유 창을 열어 사진첩에 저장할 수 있게 하고, 컴퓨터에서는 내려받는다.
+  const canShare = (files: File[]) =>
+    matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files });
+
+  async function save(files: File[]) {
+    if (canShare(files)) {
+      try {
+        await navigator.share({ files });
+        return;
+      } catch (error) {
+        if ((error as Error).name === 'AbortError') return; // 사용자가 공유 창을 닫음
+      }
+    }
+    for (const file of files) {
+      const a = document.createElement('a');
+      a.href = urls[results.indexOf(file)];
+      a.download = file.name;
+      a.click();
+      await new Promise((r) => setTimeout(r, 300)); // 연속 내려받기가 누락되지 않게 한다.
+    }
+  }
+
+  input.addEventListener('change', async () => {
+    const files = [...(input.files ?? [])];
+    input.value = ''; // 같은 사진을 다시 골라도 동작하게 한다.
+    if (!files.length) return;
+    urls.forEach((u) => URL.revokeObjectURL(u));
+    results = [];
+    urls = [];
+    list.replaceChildren();
+    saveAll.hidden = true;
+    input.disabled = true;
+
+    for (const [i, file] of files.entries()) {
+      status.textContent = `${files.length}장 중 ${i + 1}장째 줄이는 중`;
+      const item = document.createElement('li');
+      const text = document.createElement('span');
+      try {
+        const small = await shrink(file);
+        const url = URL.createObjectURL(small);
+        results.push(small);
+        urls.push(url);
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = '';
+        text.textContent = `${file.name}: ${size(file.size)} → ${size(small.size)}`;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = '저장';
+        button.setAttribute('aria-label', `${file.name} 저장`);
+        button.addEventListener('click', () => save([small]));
+        item.append(img, text, button);
+      } catch (error) {
+        item.className = 'fail';
+        text.textContent = `${file.name}: ${(error as Error).message}`;
+        item.append(text);
+      }
+      list.append(item);
+    }
+    input.disabled = false;
+    status.textContent = `${files.length}장 중 ${results.length}장을 줄였습니다.`;
+    saveAll.hidden = results.length < 2;
+  });
+  saveAll.addEventListener('click', () => save(results));
+</script>

@@ -6,7 +6,7 @@ media:
     output: ../../assets/uploads
     extensions: [jpg, jpeg, png, webp, gif]
     rename: random
-    maxsize: 15MB
+    maxsize: 2MB
 
 settings:
   site:
