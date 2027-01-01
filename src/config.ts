@@ -3,6 +3,9 @@ export const SITE = {
   title: 'moonstar97',
   description: '방탈출 기록과 공부한 내용을 정리하는 블로그',
   github: 'https://github.com/moonstar97',
+  // 검색 등록용 HTML 태그의 content 값. 비워 두면 태그가 나오지 않습니다.
+  googleVerification: '', // 구글 서치 콘솔
+  naverVerification: '', // 네이버 서치어드바이저
 };
 
 export const NAV = [
