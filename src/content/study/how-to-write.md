@@ -14,17 +14,17 @@ npm run new life "글 제목"
 npm run new study "글 제목"
 ```
 
-차례로 방탈출, 일상/취미, 공부 글입니다. `src/content/` 아래에 글 폴더가 생깁니다. 새 글은 초안(`draft: true`)이라 배포되지 않습니다. 다 쓰면 그 줄을 지우세요.
+차례로 방탈출, 일상/취미, 공부 글입니다. `src/content/` 아래에 글 파일이 생깁니다. 새 글은 초안(`draft: true`)이라 배포되지 않습니다. 다 쓰면 그 줄을 지우세요.
 
 ## 이미지
 
-글 폴더에 사진을 넣고 파일 이름으로 불러옵니다.
+`src/assets/uploads/`에 사진을 넣고 아래처럼 불러옵니다.
 
 ```markdown
-![사진 설명](./photo.jpg)
+![사진 설명](../../assets/uploads/photo.jpg)
 ```
 
-방탈출 글의 대표 이미지는 맨 위 설정에 `poster: ./poster.jpg`로 적습니다.
+방탈출 글의 대표 이미지는 맨 위 설정에 `poster: ../../assets/uploads/poster.jpg`로 적습니다.
 
 ## 코드
 

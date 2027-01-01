@@ -7,12 +7,12 @@ cleared: true
 rating: 4.5
 summary: 화면 확인용으로 지어낸 기록입니다. 첫 글을 쓰면 지워 주세요.
 scores:
-  난이도: 3.5
-  공포도: 1
-  활동성: 2
-  스토리: 4.5
-  인테리어: 5
-  문제: 4
+  difficulty: 3.5
+  horror: 1
+  activity: 2
+  story: 4.5
+  interior: 5
+  puzzle: 4
 timeLimit: 75
 timeLeft: "08:30"
 hints: 1

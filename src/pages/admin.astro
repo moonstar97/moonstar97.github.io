@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+const CMS = 'https://app.pagescms.org/github/moonstar97/moonstar97.github.io/main';
+---
+
+<Base title="글쓰기" description="블로그 글쓰기 안내" noindex>
+  <h1>글쓰기</h1>
+  <p class="lead">초대받은 이메일로 로그인하면 글을 쓸 수 있습니다.</p>
+  <p class="admin-links">
+    <a class="button" href={`${CMS}/collection/escape`}>방탈출 기록</a>
+    <a class="button" href={`${CMS}/collection/life`}>일상 글</a>
+    <a class="button" href={`${CMS}/collection/study`}>공부 글</a>
+  </p>
+  <div class="prose">
+    <h2>새 글 올리기</h2>
+    <ol>
+      <li>위에서 쓸 글의 종류를 고르고 <strong>새 글</strong> 버튼을 누릅니다.</li>
+      <li>내용을 채웁니다. 본문에서 <code>/</code>를 입력하면 사진, 표, 스포일러 접기를 넣을 수 있습니다.</li>
+      <li><strong>임시저장</strong>을 끄고 <strong>Save</strong>(저장)를 누릅니다.</li>
+      <li>1~2분 뒤 블로그에 나타납니다.</li>
+    </ol>
+    <h2>알아 두세요</h2>
+    <ul>
+      <li>임시저장이 켜진 글은 블로그에 나오지 않습니다. 다만 글 파일은 공개 저장소에 있으니 비밀 내용은 적지 마세요.</li>
+      <li>사진은 JPG, PNG, WebP, GIF를 15MB까지 올릴 수 있습니다. 사진에 촬영 위치가 들어 있으면 함께 공개되니, 위치 정보를 빼고 올리세요.</li>
+      <li>저장하고 5분이 지나도 글이 안 보이면 블로그 관리자에게 알려 주세요.</li>
+    </ul>
+    <h2>화면의 영어 버튼</h2>
+    <table>
+      <thead><tr><th>버튼</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>Save</td><td>저장</td></tr>
+        <tr><td>Delete</td><td>삭제</td></tr>
+        <tr><td>Add item</td><td>칸 추가 (태그, 함께한 사람)</td></tr>
+        <tr><td>Upload / Select</td><td>사진 올리기 / 올린 사진에서 고르기</td></tr>
+      </tbody>
+    </table>
+  </div>
+</Base>

@@ -7,12 +7,12 @@ cleared: false
 rating: 3
 summary: 탈출 실패가 어떻게 보이는지 확인하는 예시입니다.
 scores:
-  난이도: 5
-  공포도: 4
-  활동성: 3.5
-  스토리: 2.5
-  인테리어: 3
-  문제: 3
+  difficulty: 5
+  horror: 4
+  activity: 3.5
+  story: 2.5
+  interior: 3
+  puzzle: 3
 timeLimit: 60
 hints: 3
 players: 2

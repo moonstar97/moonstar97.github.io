@@ -13,7 +13,11 @@ npm run dev
 
 http://localhost:4321 에서 미리 볼 수 있습니다.
 
-## 글 쓰기
+## 관리자 페이지
+
+https://moonstar97.github.io/admin/ 에서 코드 없이 글을 씁니다. [Pages CMS](https://pagescms.org)를 쓰며 입력 항목은 `.pages.yml`에 있습니다. 작성자는 Pages CMS의 Collaborators에서 이메일로 초대합니다.
+
+## 명령어로 글 쓰기
 
 ```bash
 npm run new escape "테마명" theme-name
@@ -31,8 +35,8 @@ npm run new study "글 제목" post-name
 
 | 바꿀 것 | 파일 |
 |---|---|
-| 블로그 이름, 메뉴, 일상/취미와 공부의 하위 분류, 세부 평점 항목 | `src/config.ts` |
-| 글에 적는 항목 | `src/content.config.ts` |
+| 블로그 이름, 메뉴, 일상/취미와 공부의 하위 분류, 세부 평점 항목 | `src/config.ts`, `.pages.yml` |
+| 글에 적는 항목 | `src/content.config.ts`, `.pages.yml` |
 | 색, 글꼴, 간격 | `src/styles/global.css` |
 | 소개 글 | `src/pages/about.astro` |
 

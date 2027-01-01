@@ -159,3 +159,8 @@ section > h2 { margin-bottom: 1.25rem; }
   .escape-head { grid-template-columns: 1fr; gap: 1.5rem; }
   .escape-poster { width: 60%; }
 }
+
+/* 글쓰기 안내 */
+.admin-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.button { padding: 0.6rem 1.1rem; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+.button:hover { text-decoration: underline; }

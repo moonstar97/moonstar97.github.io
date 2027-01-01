@@ -15,6 +15,8 @@ export const NAV = [
   { href: '/about/', label: '소개' },
 ];
 
+// 아래 분류와 평점 항목을 바꾸면 관리자 페이지 설정(.pages.yml)도 똑같이 바꿔야 합니다.
+
 // 공부 글의 분류. 늘리고 싶으면 배열에 추가하면 됩니다.
 export const STUDY_CATEGORIES = ['개발', '데이터·AI', '기타'] as const;
 
@@ -23,4 +25,12 @@ export const STUDY_CATEGORIES = ['개발', '데이터·AI', '기타'] as const;
 export const LIFE_CATEGORIES = ['일상'] as const;
 
 // 방탈출 세부 평점 항목. 추가하면 상세 화면에 자동으로 나타납니다.
-export const SCORE_ITEMS = ['난이도', '공포도', '활동성', '스토리', '인테리어', '문제'] as const;
+export const SCORE_ITEMS = {
+  difficulty: '난이도',
+  horror: '공포도',
+  activity: '활동성',
+  story: '스토리',
+  interior: '인테리어',
+  puzzle: '문제',
+} as const;
+export type ScoreKey = keyof typeof SCORE_ITEMS;

@@ -51,22 +51,22 @@ shop: 매장명
 region: 지역
 date: ${date}
 cleared: true # 탈출 성공 true, 실패 false
-rating: 3 # 모든 점수는 0~5, 0.5 단위
+rating: 3 # 모든 점수는 0~5
 summary: 한줄평
 scores:
-  난이도: 3
-  공포도: 0
-  활동성: 3
-  스토리: 3
-  인테리어: 3
-  문제: 3
+  difficulty: 3
+  horror: 0
+  activity: 3
+  story: 3
+  interior: 3
+  puzzle: 3
 timeLimit: 60 # 분
 timeLeft: "00:00" # 분:초, 실패했으면 줄을 지우세요
 hints: 0
 players: 2
 companions: [] # 예: [닉네임1, 닉네임2]
 price: 0 # 1인 가격(원)
-# poster: ./poster.jpg
+# poster: ../../assets/uploads/poster.jpg
 tags: []
 ---
 
@@ -85,11 +85,12 @@ tags: []
   study: post('개발 # 개발, 데이터·AI, 기타'),
 };
 
-const dir = `src/content/${type}/${slug}`;
-if (existsSync(dir)) {
-  console.error(`이미 있는 글입니다: ${dir}`);
+const dir = `src/content/${type}`;
+const file = `${dir}/${slug}.md`;
+if (existsSync(file)) {
+  console.error(`이미 있는 글입니다: ${file}`);
   process.exit(1);
 }
 mkdirSync(dir, { recursive: true });
-writeFileSync(`${dir}/index.md`, templates[type]);
-console.log(`만들었습니다: ${dir}/index.md\n미리보기: http://localhost:4321/${type === 'escape' ? 'life/escape' : type}/${slug}/ (npm run dev 실행 중일 때)`);
+writeFileSync(file, templates[type]);
+console.log(`만들었습니다: ${file}\n미리보기: http://localhost:4321/${type === 'escape' ? 'life/escape' : type}/${slug}/ (npm run dev 실행 중일 때)`);

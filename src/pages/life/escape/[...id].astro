@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Stars from '../../../components/Stars.astro';
 import Tags from '../../../components/Tags.astro';
-import { SCORE_ITEMS } from '../../../config';
+import { SCORE_ITEMS, type ScoreKey } from '../../../config';
 import { formatDate, getEscapes, isoDate } from '../../../lib/posts';
 
 export async function getStaticPaths() {
@@ -25,8 +25,8 @@ const facts = [
   ['함께한 사람', d.companions.join(', ')],
   ['1인 가격', d.price !== undefined && `${d.price.toLocaleString('ko-KR')}원`],
 ].filter(([, v]) => v);
-const scores = SCORE_ITEMS.flatMap((name) => {
-  const value = d.scores[name];
+const scores = Object.entries(SCORE_ITEMS).flatMap(([key, name]) => {
+  const value = d.scores[key as ScoreKey];
   return value === undefined ? [] : [{ name, value }];
 });
 ---

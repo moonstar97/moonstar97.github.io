@@ -1,10 +1,15 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { LIFE_CATEGORIES, SCORE_ITEMS, STUDY_CATEGORIES } from './config';
+import { LIFE_CATEGORIES, SCORE_ITEMS, STUDY_CATEGORIES, type ScoreKey } from './config';
 
-// 0~5점, 0.5점 단위
-const score = z.number().min(0).max(5).multipleOf(0.5);
+const score = z.number().min(0).max(5);
+
+// "#감성"처럼 적어도 "감성"으로 정리한다.
+const tags = z
+  .array(z.string())
+  .default([])
+  .transform((list) => [...new Set(list.map((t) => t.trim().replace(/^#+\s*/, '')).filter(Boolean))]);
 
 const escape = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/escape' }),
@@ -13,19 +18,19 @@ const escape = defineCollection({
       title: z.string(), // 테마명
       shop: z.string(), // 매장
       region: z.string(), // 지역 (목록 필터에 사용)
-      date: z.date(), // 플레이한 날짜
+      date: z.coerce.date(), // 플레이한 날짜
       cleared: z.boolean(), // 탈출 여부
       rating: score, // 총평점
       summary: z.string().optional(), // 한줄평
-      scores: z.partialRecord(z.enum(SCORE_ITEMS), score).default({}),
+      scores: z.partialRecord(z.enum(Object.keys(SCORE_ITEMS) as [ScoreKey, ...ScoreKey[]]), score).default({}),
       timeLimit: z.number().positive().optional(), // 제한 시간(분)
-      timeLeft: z.string().regex(/^\d+:[0-5]\d$/, '"분:초" 형식이어야 합니다. 예: "08:30"').optional(),
-      hints: z.number().int().min(0).optional(),
-      players: z.number().int().positive().optional(),
+      timeLeft: z.string().regex(/^\d{1,3}:[0-5]\d$/, '"분:초" 형식이어야 합니다. 예: "08:30"').optional(),
+      hints: z.number().min(0).optional(),
+      players: z.number().positive().optional(),
       companions: z.array(z.string()).default([]), // 공개되므로 닉네임 권장
       price: z.number().min(0).optional(), // 1인당 가격(원)
       poster: image().optional(),
-      tags: z.array(z.string()).default([]),
+      tags,
       draft: z.boolean().default(false),
     }),
 });
@@ -34,9 +39,9 @@ const escape = defineCollection({
 const post = z.strictObject({
   title: z.string(),
   description: z.string().optional(),
-  date: z.date(),
-  updated: z.date().optional(),
-  tags: z.array(z.string()).default([]),
+  date: z.coerce.date(),
+  updated: z.coerce.date().optional(),
+  tags,
   draft: z.boolean().default(false),
 });
 
