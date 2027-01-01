@@ -15,7 +15,7 @@ http://localhost:4321 에서 미리 볼 수 있습니다.
 
 ## 관리자 페이지
 
-https://moonstar97.github.io/admin/ 에서 코드 없이 글을 씁니다. [Pages CMS](https://pagescms.org)를 쓰며 입력 항목은 `.pages.yml`에 있습니다. 작성자는 Pages CMS의 Collaborators에서 이메일로 초대합니다.
+https://moonstar97.github.io/admin/ 에서 코드 없이 글을 씁니다. [Pages CMS](https://pagescms.org)를 쓰며 입력 항목은 `.pages.yml`에 있습니다. 저장소 쓰기 권한이 있는 깃허브 계정으로 로그인합니다. 깃허브 계정이 없는 작성자는 Pages CMS의 Collaborators에서 이메일로 초대할 수 있습니다.
 
 ## 명령어로 글 쓰기
 
